@@ -1,6 +1,6 @@
 "use client";
 
-// 오늘 탭: 다음 밥 인사말, 메뉴 검색, 오늘 세 끼, 세 식당 비교, 알림·알레르기 안내.
+// 오늘 탭: 다음 밥 인사말, 메뉴 검색, 오늘 식단, 세 식당 비교, 알림·알레르기 안내.
 import { DORMS, MEALS, MEAL_NAME, addDays, dormOf, hoursOf, kstMinute, mainDish, mondayOf, nextMeal, type Dorm, type Meal, type Ymd } from "@/lib/menu";
 import { Ico, Mascot } from "../kit";
 import { ShareButton, toShareMeal } from "../share";
@@ -97,21 +97,9 @@ function Hello() {
             식단표에서 보기
           </button>
           <ShareButton meal={toShareMeal(s.dorm, nm.date, nm.meal, text)} toast={toast} label="이 메뉴 공유" small={false} />
-          <button className="ghost" onClick={() => go("my")}>
-            내 식당 바꾸기
-          </button>
         </div>
       </div>
       <div className="stage" aria-hidden="true">
-        <span className="glow" />
-        <Ico k="star" size={54} className="fl f1" />
-        <Ico k="clock" size={50} className="fl f2" />
-        <Ico k={MEAL_ICO[nm.meal]} size={64} className="fl f3" />
-        <span className="steam">
-          <i />
-          <i />
-          <i />
-        </span>
         <Mascot className="moa" />
       </div>
     </section>
@@ -123,7 +111,7 @@ function TodayMeals() {
   return (
     <section className="sec st" style={st(3)}>
       <div className="sh">
-        <h2>오늘 세 끼</h2>
+        <h2>오늘 식단</h2>
         <span>
           {dormOf(s.dorm).label} · {dayLabel(today, today)} {today.slice(5).replace("-", "/")}
         </span>
@@ -240,7 +228,6 @@ function AlarmBanner() {
         </div>
       </div>
       <span className="bell" aria-hidden="true">
-        <span className="ring" />
         <Ico k="bell" size={112} />
       </span>
     </section>

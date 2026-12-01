@@ -78,7 +78,7 @@ export function SearchSheet() {
                   go("menu");
                 }}
               >
-                <span className="sq" style={{ fontWeight: 800, fontSize: 15 }}>
+                <span className="sq" style={{ fontWeight: 700, fontSize: 15 }}>
                   {Number(x.date.slice(8))}
                 </span>
                 <p>
@@ -135,7 +135,7 @@ export function BannersSheet({ list }: { list: readonly Banner[] }) {
             banGo(b);
           }}
         >
-          <b style={{ fontSize: 16, fontWeight: 800, lineHeight: 1.35, display: "block" }}>
+          <b style={{ fontSize: 16, fontWeight: 700, lineHeight: 1.35, display: "block" }}>
             {b.t[0]}
             <br />
             {b.t[1]}
@@ -329,7 +329,7 @@ export function AppSheet() {
       </div>
       {steps.map(([t, d], i) => (
         <div className="lr" key={t}>
-          <span className="sq" style={{ fontWeight: 800, color: "var(--brand)" }}>
+          <span className="sq" style={{ fontWeight: 700, color: "var(--brand)" }}>
             {i + 1}
           </span>
           <p>
@@ -434,7 +434,7 @@ export function ReportSheet() {
       {best.length ? (
         best.map((x) => (
           <div className="lr" key={`${x.d}-${x.name}`}>
-            <span className="sq" style={{ fontWeight: 800, color: "#FFB020" }}>
+            <span className="sq" style={{ fontWeight: 700, color: "#FFB020" }}>
               {x.n}★
             </span>
             <p>

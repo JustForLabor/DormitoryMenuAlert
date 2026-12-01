@@ -59,8 +59,6 @@ export function AlarmPage() {
           <span className="pill">이 브라우저에 켜진 규칙 {on.length}개</span>
         </div>
         <span className="bellbox" aria-hidden="true">
-          <span className="ring" />
-          <span className="ring r2" />
           <Ico k="bell" size={128} />
           <Mascot className="am" wave={false} />
         </span>

@@ -67,7 +67,7 @@
 /* Logout confirm sheet. */
 .wlm .my-lo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
 .wlm .my-lo .cta { margin: 0; }
-.wlm .my-lo .my-cn { height: 56px; border-radius: 18px; background: #F1F2F5; color: var(--ink); font-size: 17px; font-weight: 800; }
+.wlm .my-lo .my-cn { height: 56px; border-radius: 18px; background: #F1F2F5; color: var(--ink); font-size: 17px; font-weight: 700; }
 
 @media (prefers-reduced-motion: reduce) {
   .wlm .prof .av.avin, .wlm .sheet .lr.dsr { animation: none !important; }

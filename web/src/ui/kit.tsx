@@ -349,9 +349,6 @@ export interface QuickIcon {
   icon: IconName;
   label: string;
   onClick: () => void;
-  badge?: string;
-  /** 배지 색: "" 파랑, "r" 분홍, "live" 깜빡이는 점 */
-  tone?: string;
 }
 
 export function IgBlock({ items }: { items: readonly QuickIcon[] }) {
@@ -359,7 +356,6 @@ export function IgBlock({ items }: { items: readonly QuickIcon[] }) {
     <div className="ig">
       {items.map((x, i) => (
         <button key={x.label} className="st" style={st(i)} onClick={x.onClick}>
-          {x.badge && <span className={`bdg ${x.tone ?? ""}`}>{x.badge}</span>}
           <span className="ic">
             <Icon k={x.icon} />
           </span>
@@ -421,7 +417,7 @@ export function RateBlock({ date, items, title }: { date: Ymd; items: readonly (
     haptic("select");
     if (n === 5 && day[k] !== 5) confetti(e.clientX, e.clientY);
     if (n >= 4 && !fav.has(k)) toast(favAddedText(s, k));
-    else if (first && Object.keys(day).length === items.length - 1) toast("별점 고마워요! MY → 내 기록에서 모아 볼 수 있어요");
+    else if (first && Object.keys(day).length === items.length - 1) toast("별점을 남겼어요 · MY → 내 기록에서 모아 볼 수 있어요");
   };
   return (
     <div className="rate" id="rate">
