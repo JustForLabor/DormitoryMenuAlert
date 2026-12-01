@@ -121,6 +121,9 @@
 .wld .hello .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 8px 15px 8px 13px; border-radius: 999px; background: #fff; box-shadow: var(--sh); font-size: 13.5px; font-weight: 700; color: var(--ink2); }
 .wld .live { width: 8px; height: 8px; border-radius: 50%; background: var(--tomato); animation: wldPulse 1.8s infinite; }
 .wld .hello .sep { width: 1px; height: 12px; background: var(--line); }
+.wld .hello .dlink { color: var(--ink); font: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
+.wld .hello .dlink:hover { color: var(--tomato); text-decoration-color: currentColor; }
+.wld .hello .dlink:focus-visible { outline: 2px solid var(--tomato); outline-offset: 2px; border-radius: 4px; }
 .wld .hello h1 { margin-top: 20px; font-size: clamp(38px, 3.4vw, 56px); line-height: 1.2; font-weight: 700; letter-spacing: -.045em; }
 .wld .hl { padding: 0 6px; margin: 0 -6px; background: linear-gradient(transparent 60%, #ffd5bd 60%, #ffc3a8 94%, transparent 94%) no-repeat; background-size: 100% 100%; animation: wldHl 1s .45s var(--ease) both; }
 .wld .hello .fav { display: inline-block; margin-left: 10px; font-style: normal; color: #ff5c80; }

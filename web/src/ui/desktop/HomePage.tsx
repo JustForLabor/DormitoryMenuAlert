@@ -55,7 +55,11 @@ function Hello() {
           <span className="live" />
           {countdown(nm.date, nm.meal, today, now)}
           <span className="sep" />
-          {dormOf(s.dorm).label} · 입장 {hoursOf(nm.date, nm.meal)}
+          <button className="dlink" onClick={() => go("my")} title="내 식당 바꾸기">
+            {dormOf(s.dorm).label} ›
+          </button>
+          <span className="sep" />
+          입장 {hoursOf(nm.date, nm.meal)}
         </p>
         {main && !na ? (
           <h1 className="st" style={st(1)}>
