@@ -373,6 +373,7 @@ html:has(.wlm){-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wlm .org .ck svg{width:14px;height:14px}
 .wlm .org.on{border-color:var(--brand);background:#FFF6F1;box-shadow:0 12px 24px rgba(255,106,61,.16)}
 .wlm .org.on .ck{background:var(--brand);border-color:var(--brand)}
+.wlm :is(.sch,.org):not(.on) .ck svg{opacity:0}
 .wlm .grd.w button{width:auto;padding:0 16px}
 .wlm .lgo{display:flex;gap:8px;justify-content:center;margin-top:12px}
 .wlm .lgo button{font-size:13px;font-weight:700;color:var(--ink2);background:#F4F5F8;border-radius:99px;padding:8px 14px}
@@ -562,6 +563,7 @@ html[data-theme="dark"] .wlm .tl .it.now .dt{background:var(--brand)}
 html[data-theme="dark"] .wlm .lock{border-color:#3A3F48}
 html[data-theme="dark"] .wlm .lbtn.o{border-color:#3A3F48}
 html[data-theme="dark"] .wlm :is(.sch .ck,.org .ck){border-color:#4A4F58}
+html[data-theme="dark"] .wlm :is(.sch,.org).on .ck{border-color:var(--brand)}
 html[data-theme="dark"] .wlm .sheet .gr{background:#3A3F48}
 html[data-theme="dark"] .wlm .tg{background:#3A3F48}
 html[data-theme="dark"] .wlm .tg.on{background:var(--leaf)}
