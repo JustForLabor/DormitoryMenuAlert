@@ -1,12 +1,12 @@
 {
-  "versionCode": 9,
-  "versionName": "1.2.5",
+  "versionCode": 10,
+  "versionName": "1.2.6",
   "url": "https://dorm.ybkim.pe.kr/download/android?src=update",
-  "sha256": "0aa18a3e4732d313c532f04acec2c0215a04d8c5ce08952892fb46223bac4d82",
-  "size": 136816,
+  "sha256": "13cf590f15dcb3e558ce9f42177f88f815e797c8d4e0363173261d8d47fbd4e1",
+  "size": 136844,
   "notes": [
-    "Chrome에서 사이트를 열어도 이 앱이 설치된 걸 알아보고 앱 받기 안내를 숨겨요.",
-    "휴대폰 브라우저에서 인스타그램 DM 공유를 누르면 이 앱을 거쳐 받을 사람 고르기로 바로 가요."
+    "알림이 늦게 울려도 이미 끝난 밥의 메뉴는 띄우지 않아요. 지난 점심 메뉴가 저녁에 오던 문제를 고쳤어요.",
+    "시험 알림은 밥 시간이 지나도 그대로 보여 줘요."
   ],
-  "published": "2026-11-29"
+  "published": "2026-12-02"
 }
