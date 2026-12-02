@@ -76,6 +76,15 @@ export const HOURS: Record<"weekday" | "weekend", Record<Meal, string>> = {
 export const hoursOf = (d: Ymd, m: Meal) => HOURS[isWeekend(d) ? "weekend" : "weekday"][m];
 /** 입장 마감 시각 HH:MM */
 export const entryEnd = (day: "weekday" | "weekend", m: Meal) => HOURS[day][m].slice(6);
+/** "HH:MM" → 자정부터 분 */
+export const minOf = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+
+/** 그 밥이 끝나는 순간(epoch ms): 퇴장 시각, entry 면 입장 마감 시각. */
+export function mealEndsAt(d: Ymd, m: Meal, entry = false): number {
+  const day = isWeekend(d) ? "weekend" : "weekday";
+  const min = entry ? minOf(entryEnd(day, m)) : (day === "weekend" ? END_WEEKEND : END_WEEKDAY)[m];
+  return toMs(d) - KST_MS + min * 60_000;
+}
 
 /** 아직 끝나지 않은 가장 가까운 밥 */
 export function nextMeal(now = Date.now()): { date: Ymd; meal: Meal } {

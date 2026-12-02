@@ -218,6 +218,8 @@ dorm-menu : 서울과기대 생활관 식단 알리미
     src/app/api/menu   GET ?dorm=kb&date=YYYY-MM-DD → 그 주 7일
                        다 올라온 주는 CDN에 12시간 캐시
     src/app/api/notify GET ?dorm&date&meal → 알림 제목·본문 한 끼
+                       이미 끝난 밥(퇴장 시각, 마감 알림은 입장 마감)이면 skip:
+                       늦게 울린 알림이 지난 메뉴를 띄우지 않는다. 시험 알림은 &test=1
     src/app/s/[dorm]/[date]/[meal]
                        공유 링크. 메뉴마다 제목·OG 이미지를 만들고 사람은 앱으로 보낸다.
                        story 는 인스타그램 스토리용 1080×1920 이미지.
