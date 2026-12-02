@@ -3,7 +3,7 @@
 // 이 기기에만 저장하는 앱 상태(식당·알레르기·별점·알림 규칙)와 식단 불러오기.
 // 서버로 보내는 것은 식단 요청(식당·주)뿐이다.
 import { useEffect, useSyncExternalStore } from "react";
-import { addDays, entryEnd, isWeekend, kstToday, menuItems, mondayOf, type Dorm, type Meal, type WeekMenu, type Ymd } from "@/lib/menu";
+import { addDays, entryEnd, isWeekend, kstToday, menuItems, minOf, mondayOf, type Dorm, type Meal, type WeekMenu, type Ymd } from "@/lib/menu";
 
 // ---------- 알레르기 (식품 알레르기 표시 기준 1~19번) ----------
 
@@ -169,7 +169,6 @@ const hhmm = (min: number) => {
   const m = Math.max(0, min);
   return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 };
-const minOf = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
 
 /** 마감 알림이 평일·주말에 울리는 시각 */
 export const closeAlarmTime = (day: "weekday" | "weekend", meal: Meal, before: number) => hhmm(minOf(entryEnd(day, meal)) - before);

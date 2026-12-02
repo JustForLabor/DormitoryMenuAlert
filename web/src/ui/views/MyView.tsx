@@ -186,7 +186,7 @@ export function MyView() {
               {updTitle(upd)}
               <small>{updSub(upd)}</small>
             </p>
-            {upd.state === "available" ? <span className="badge">NEW</span> : <Icon k="chev" />}
+            {upd.state === "available" ? <span className="badge">새 버전</span> : <Icon k="chev" />}
           </button>
         )}
         <button className="more" onClick={() => sheet(<ResetSheet />)}>

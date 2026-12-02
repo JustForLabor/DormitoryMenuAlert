@@ -174,8 +174,9 @@ final class Alarms {
      * 규칙 하나를 지금 울린다: (오늘+offset)의 그 메뉴를 받아 알림으로 띄우고 알림함에 남긴다.
      * 네트워크 스레드에서 부른다. 받기에 실패해도 알림은 띄운다(눌러서 앱에서 확인).
      * 즐겨찾기 규칙(kind "fav")은 그날 즐겨찾기 메뉴가 있다고 서버가 답할 때만 띄운다.
+     * 늦게 울려 그 밥이 이미 끝났으면 서버가 skip 을 준다. test(시험 알림)면 끝난 밥도 띄운다.
      */
-    static void fire(Context c, JSONObject a) {
+    static void fire(Context c, JSONObject a, boolean test) {
         LocalDate date = LocalDate.now(KST).plusDays(a.optInt("offset", 0));
         String dorm = a.optString("dorm", "kb");
         String meal = a.optString("meal", "breakfast");
@@ -196,6 +197,7 @@ final class Alarms {
                 int before = a.optInt("before", 0);
                 if (before > 0) q.append("&before=").append(before);
             }
+            if (test) q.append("&test=1");
             conn = (HttpURLConnection) new URL(BuildConfig.BASE_URL + "/api/notify?" + q).openConnection();
             conn.setConnectTimeout(TIMEOUT_MS);
             conn.setReadTimeout(TIMEOUT_MS);

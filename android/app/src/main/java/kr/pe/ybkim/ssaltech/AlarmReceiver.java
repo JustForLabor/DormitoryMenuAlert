@@ -17,7 +17,7 @@ public class AlarmReceiver extends BroadcastReceiver {
         new Thread(() -> {
             try {
                 JSONObject a = id == null ? null : Alarms.find(app, id);
-                if (a != null && a.optBoolean("on", true)) Alarms.fire(app, a);
+                if (a != null && a.optBoolean("on", true)) Alarms.fire(app, a, false);
             } finally {
                 Alarms.scheduleAll(app);
                 result.finish();

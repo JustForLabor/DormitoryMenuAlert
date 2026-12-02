@@ -21,8 +21,8 @@ android {
         applicationId = "kr.pe.ybkim.ssaltech"
         minSdk = 26
         targetSdk = 34
-        versionCode = (findProperty("versionCode") as String?)?.toInt() ?: 9
-        versionName = (findProperty("versionName") as String?) ?: "1.2.5"
+        versionCode = (findProperty("versionCode") as String?)?.toInt() ?: 10
+        versionName = (findProperty("versionName") as String?) ?: "1.2.6"
         buildConfigField("String", "BASE_URL", "\"$baseUrl\"")
         manifestPlaceholders["cleartext"] = baseUrl.startsWith("http://").toString()
     }

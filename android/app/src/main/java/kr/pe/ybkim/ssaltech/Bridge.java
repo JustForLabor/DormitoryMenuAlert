@@ -219,7 +219,7 @@ final class Bridge {
             return;
         }
         new Thread(() -> {
-            Alarms.fire(activity.getApplicationContext(), a);
+            Alarms.fire(activity.getApplicationContext(), a, true);
             activity.notifyWeb();
         }, "ssaltech-test").start();
     }

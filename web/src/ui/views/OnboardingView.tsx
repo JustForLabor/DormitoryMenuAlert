@@ -60,11 +60,11 @@ export function OnboardingView() {
             <div className="ill">
               <Mascot />
             </div>
-            <h2>준비 끝!</h2>
+            <h2>준비됐어요</h2>
             <p className="d">
-              {dorm.label}, 반가워요!
+              {dorm.label} 식단으로 볼게요
               <br />
-              오늘 메뉴부터 같이 볼까요?
+              오늘 메뉴부터 보여 드려요
             </p>
           </div>
         </Swap>

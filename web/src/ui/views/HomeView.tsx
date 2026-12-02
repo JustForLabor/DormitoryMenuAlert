@@ -250,14 +250,9 @@ export function HomeView() {
             items={[
               { icon: "cal", label: "주간 식단", onClick: () => openMenu(today) },
               { icon: "chart", label: "월간 달력", onClick: () => openMenu(today, "m") },
-              { icon: "bowl", label: "다음 밥", onClick: () => openMenu(nm.date) },
-              { icon: "bell", label: "알림", onClick: () => go("alarm"), badge: onAlarms ? `${onAlarms}개` : undefined, tone: "r" },
-              { icon: "clock", label: "운영시간", onClick: () => sheet(<HoursSheet />) },
-              { icon: "shield", label: "알레르기", onClick: () => go("allergy") },
               { icon: "star", label: "내 기록", onClick: () => sheet(<ReportSheet key={Date.now()} />) },
-              { icon: "mega", label: "소식", onClick: () => sheet(<InboxSheet key={Date.now()} />), badge: notices.length ? "NEW" : undefined, tone: "live" },
+              { icon: "mega", label: "소식", onClick: () => sheet(<InboxSheet key={Date.now()} />) },
               installed ? { icon: "lock", label: "데이터", onClick: () => sheet(<DataSheet />) } : { icon: "gift", label: "앱 받기", onClick: () => sheet(<AppSheet />) },
-              { icon: "uni", label: "식당 변경", onClick: () => sheet(<DormSheet />) },
             ]}
           />
         </section>
